@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMV — Singer Media Vision · Cinematic Production Agency</title>
+<meta name="description" content="Singer Media Vision — UAE cinematic production agency. Government summits, global exhibitions, national celebrations. Delivered in hours, not days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --ink:#101010;
+  --dim:#8A867D;
+  --hot:#FF4A1F;
+  --line:rgba(16,16,16,.14);
+  --display:'Anton',sans-serif;
+  --body:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+html.lenis{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-weight:300;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  cursor:none;
+}
+@media (pointer:coarse){body{cursor:auto}}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:none}
+@media (pointer:coarse){button{cursor:pointer}}
+::selection{background:var(--hot);color:#fff}
+img,video{display:block;max-width:100%}
+
+/* ---------- GRAIN ---------- */
+#grain{position:fixed;inset:-60%;width:220%;height:220%;pointer-events:none;z-index:900;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation:grain .55s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-1.5%,1%)}50%{transform:translate(1%,-1.5%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
+
+/* ---------- CURSOR ---------- */
+#cursor{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;
+  width:10px;height:10px;border-radius:50%;background:var(--hot);
+  display:flex;align-items:center;justify-content:center;
+  transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background .35s;
+  will-change:transform;opacity:0}
+#cursor span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#fff;
+  opacity:0;transition:opacity .25s;white-space:nowrap}
+#cursor.grow{width:86px;height:86px;background:var(--ink)}
+#cursor.grow span{opacity:1}
+@media (pointer:coarse){#cursor{display:none}}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:1100;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  clip-path:inset(0 0 0% 0)}
+#loader .brand{display:flex;gap:.04em;overflow:hidden;
+  font-family:var(--display);font-size:clamp(48px,10vw,140px);line-height:1;
+  letter-spacing:.01em;text-transform:uppercase}
+#loader .brand span{display:inline-block;transform:translateY(115%)}
+#loader .brand .d{color:var(--hot)}
+#loader .pct{position:absolute;right:5vw;bottom:5vh;font-family:var(--mono);
+  font-size:clamp(13px,1.4vw,17px);letter-spacing:.25em;color:var(--dim)}
+#loader .tag{position:absolute;left:5vw;bottom:5vh;font-family:var(--mono);
+  font-size:10px;letter-spacing:.35em;color:var(--dim)}
+#loader .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;
+  background:var(--hot);transform:scaleX(0);transform-origin:left}
+
+/* ---------- NAV ---------- */
+#nav{position:fixed;top:0;left:0;right:0;z-index:800;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:26px 5vw}
+#nav .wordmark{font-family:var(--display);font-size:22px;letter-spacing:.04em}
+#nav .wordmark i{font-style:normal;color:var(--hot)}
+#nav .links{display:flex;gap:34px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em}
+#nav .links a{position:relative;padding:6px 0}
+#nav .links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+  background:var(--ink);transition:width .35s}
+#nav .links a:hover::after{width:100%}
+@media (max-width:768px){#nav .links{display:none}}
+
+/* ---------- HERO ---------- */
+#hero{position:relative;height:100svh;min-height:640px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 12vh}
+#field{position:absolute;inset:0;z-index:0}
+#hero .media-tag{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--dim);z-index:1}
+#hero .vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 30%,transparent 40%,rgba(255,255,255,.85) 100%)}
+#hero h1{position:relative;z-index:2;font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(58px,12.5vw,196px);line-height:.9;letter-spacing:.005em}
+#hero h1 .row{display:block;overflow:hidden}
+#hero h1 .row>span{display:inline-block;transform:translateY(110%)}
+#hero h1 .hollow{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+#hero h1 .hot{color:var(--hot)}
+#hero .meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;
+  margin-top:5vh;padding-top:22px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--dim);flex-wrap:wrap}
+#hero .scrolldn{position:absolute;right:5vw;bottom:12vh;z-index:2;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--dim);
+  writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
+#hero .scrolldn::after{content:'';width:1px;height:56px;background:var(--dim);
+  animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:768px){#hero .scrolldn{display:none}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{overflow:hidden;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  white-space:nowrap;position:relative}
+.marquee .track{display:inline-flex;gap:0;will-change:transform;
+  animation:mq var(--speed,26s) linear infinite}
+.marquee .unit{display:inline-flex;align-items:center;gap:48px;padding-right:48px;
+  font-family:var(--display);font-size:clamp(20px,3vw,38px);letter-spacing:.03em;text-transform:uppercase}
+.marquee .unit i{font-style:normal;color:var(--hot);font-size:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTION LANGUAGE ---------- */
+section.blk{padding:18vh 5vw;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  margin-bottom:10vh}
+.head .kick{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--hot);margin-bottom:18px}
+.head h2{font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(44px,8vw,120px);line-height:.92;letter-spacing:.005em}
+.head .idx{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--dim)}
+[data-reveal]{opacity:0;transform:translateY(50px)}
+.no-js [data-reveal],[data-reveal].shown{opacity:1;transform:none}
+
+/* ---------- WORK : AI GALLERY ---------- */
+#work .grid{columns:3 300px;column-gap:26px}
+.tile{break-inside:avoid;margin-bottom:26px;position:relative}
+.tile .visual{position:relative;overflow:hidden;background:#ECEAE4;
+  clip-path:inset(0 0 100% 0)}
+.no-js .tile .visual{clip-path:none}
+.tile .visual img{width:100%;height:auto;transform:scale(1.02);
+  transition:transform .9s cubic-bezier(.2,.8,.2,1);filter:saturate(.94) contrast(1.04)}
+.tile:hover .visual img{transform:scale(1.07)}
+.tile .cat{position:absolute;top:14px;left:14px;z-index:3;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:#101010;
+  background:rgba(255,255,255,.85);border-radius:100px;padding:7px 14px;backdrop-filter:blur(6px)}
+.tile .play{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;
+  border-radius:50%;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;font-size:11px}
+.tile .ph{position:absolute;left:14px;bottom:14px;z-index:3;font-family:var(--mono);
+  font-size:8.5px;letter-spacing:.25em;color:rgba(255,255,255,.8);transition:opacity .4s}
+.tile:hover .ph{opacity:0}
+.tile .info{position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:48px 16px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));
+  opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.tile:hover .info{opacity:1;transform:none}
+.tile .info h3{font-family:var(--display);text-transform:uppercase;color:#fff;
+  font-size:clamp(15px,1.5vw,22px);line-height:1.05;letter-spacing:.01em}
+.tile .info .cl{margin-top:6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.25em;color:#FF6B43}
+.tile .info .yr{font-family:var(--mono);font-size:9px;letter-spacing:.2em;
+  color:rgba(255,255,255,.75);white-space:nowrap}
+@media (max-width:1100px){#work .grid{columns:2 260px}}
+@media (max-width:640px){#work .grid{columns:1}}
+@media (pointer:coarse){.tile .info{opacity:1;transform:none}.tile .ph{opacity:0}}
+
+/* project gradient fills — cinematic, dark */
+.g1{background:linear-gradient(155deg,#0b1f16 0%,#17583c 48%,#03110a 100%)}
+.g2{background:linear-gradient(155deg,#0a1030 0%,#22349c 48%,#050a1e 100%)}
+.g3{background:linear-gradient(155deg,#33170a 0%,#a04d16 48%,#170a04 100%)}
+.g4{background:linear-gradient(155deg,#20081f 0%,#5c1f6e 48%,#0e0313 100%)}
+.g5{background:linear-gradient(155deg,#1c1c1c 0%,#5c5c58 48%,#0d0d0d 100%)}
+.g6{background:linear-gradient(155deg,#04212e 0%,#12657f 48%,#02141c 100%)}
+.g7{background:linear-gradient(155deg,#2b2106 0%,#8a6a1d 48%,#151002 100%)}
+.g8{background:linear-gradient(155deg,#2b060f 0%,#8a1d33 48%,#150207 100%)}
+
+/* ---------- CASE OVERLAY ---------- */
+#case{position:fixed;inset:0;z-index:950;background:#fff;
+  transform:translateY(102%);overflow:hidden auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+#case .close{position:fixed;top:24px;right:5vw;z-index:5;
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:#101010;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  border-radius:100px;padding:14px 26px;
+  transition:background .3s,color .3s}
+#case .close:hover{background:#101010;color:#fff}
+#case .c-hero{position:relative;height:72svh;overflow:hidden}
+#case .c-hero .fill{position:absolute;inset:0}
+#case .c-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#case .c-hero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.95))}
+#case .c-hero .ph{position:absolute;left:5vw;bottom:22px;z-index:2;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:rgba(16,16,16,.55)}
+#case .c-body{max-width:1280px;margin:0 auto;padding:10vh 5vw 16vh;
+  display:grid;grid-template-columns:1fr 320px;gap:6vw}
+#case .c-kick{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--hot)}
+#case h3{font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(38px,6vw,88px);line-height:.94;margin:22px 0 5vh;letter-spacing:.005em}
+#case .c-desc{font-size:clamp(15px,1.4vw,19px);line-height:1.8;color:rgba(16,16,16,.8);max-width:620px}
+#case .c-chips{margin-top:5vh;display:flex;gap:10px;flex-wrap:wrap}
+#case .c-chips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+  border:1px solid var(--line);border-radius:100px;padding:9px 17px;color:var(--dim)}
+#case aside{border-left:1px solid var(--line);padding-left:3vw;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;line-height:2}
+#case aside b{display:block;color:var(--dim);font-weight:400;font-size:9px;
+  letter-spacing:.3em;margin:26px 0 4px}
+#case aside b:first-child{margin-top:0}
+#case .c-strip{max-width:1280px;margin:0 auto;padding:0 5vw 14vh;
+  display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+#case .c-strip .shot{aspect-ratio:4/3;position:relative;overflow:hidden;
+  background-size:cover;background-position:center;background-color:#ECEAE4}
+#case .c-strip .shot .ph{position:absolute;left:14px;bottom:12px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.25em;color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#case .c-strip .shot.tall{aspect-ratio:9/14}
+@media (max-width:900px){
+  #case .c-body{grid-template-columns:1fr}
+  #case aside{border-left:none;border-top:1px solid var(--line);padding:5vh 0 0}
+  #case .c-strip{grid-template-columns:1fr}
+}
+
+/* ---------- CAPABILITIES ---------- */
+#caps .list{border-top:1px solid var(--line)}
+.cap-row{display:grid;grid-template-columns:90px 1fr 1fr auto;gap:3vw;align-items:center;
+  padding:44px 8px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.cap-row .no{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim);
+  transition:color .35s}
+.cap-row h3{font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(26px,4vw,58px);letter-spacing:.01em;line-height:1;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),color .35s}
+.cap-row p{font-size:clamp(13px,1.15vw,15px);line-height:1.7;color:var(--dim);max-width:430px;
+  transition:color .35s}
+.cap-row .arrow{font-size:30px;color:var(--hot);opacity:0;transform:translateX(-14px);
+  transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.cap-row:hover .no{color:var(--hot)}
+.cap-row:hover h3{transform:translateX(18px);color:var(--hot)}
+.cap-row:hover p{color:rgba(16,16,16,.75)}
+.cap-row:hover .arrow{opacity:1;transform:none}
+@media (max-width:900px){
+  .cap-row{grid-template-columns:52px 1fr}
+  .cap-row p{grid-column:2}
+  .cap-row .arrow{display:none}
+}
+
+/* ---------- CLIENTS ---------- */
+#clients{padding:18vh 0;overflow:hidden}
+#clients .head{padding:0 5vw}
+.cl-row{white-space:nowrap;overflow:hidden;padding:8px 0}
+.cl-row .track{display:inline-flex;will-change:transform;animation:mq var(--speed,40s) linear infinite}
+.cl-row.rev .track{animation-direction:reverse}
+.cl-row .unit{display:inline-flex;gap:80px;padding-right:80px;
+  font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(40px,6.5vw,92px);line-height:1.25;letter-spacing:.01em}
+.cl-row .unit span{color:transparent;-webkit-text-stroke:1.2px rgba(16,16,16,.45);
+  transition:color .35s,-webkit-text-stroke .35s}
+.cl-row .unit span:hover{color:var(--hot);-webkit-text-stroke:1.2px var(--hot)}
+
+/* ---------- NUMBERS ---------- */
+#numbers .row{display:grid;grid-template-columns:repeat(4,1fr);gap:4vw}
+.ncell{border-top:1px solid var(--line);padding-top:26px}
+.ncell .v{font-family:var(--display);font-size:clamp(52px,8vw,120px);line-height:1;letter-spacing:.005em}
+.ncell .v i{font-style:normal;color:var(--hot)}
+.ncell .l{margin-top:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--dim)}
+@media (max-width:900px){#numbers .row{grid-template-columns:1fr 1fr;gap:8vh 6vw}}
+
+/* ---------- PROCESS ---------- */
+#process .steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.step{border-left:1px solid var(--line);padding:8px 2.2vw 60px;position:relative}
+.step:last-child{border-right:1px solid var(--line)}
+.step .no{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--hot)}
+.step h3{font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(20px,2.2vw,32px);margin:24px 0 18px;letter-spacing:.01em}
+.step p{font-size:13.5px;line-height:1.75;color:var(--dim)}
+.step .t{position:absolute;bottom:18px;left:2.2vw;font-family:var(--mono);
+  font-size:9px;letter-spacing:.25em;color:var(--dim)}
+@media (max-width:900px){
+  #process .steps{grid-template-columns:1fr 1fr;gap:7vh 0}
+  .step:nth-child(2n){border-right:1px solid var(--line)}
+}
+@media (max-width:560px){#process .steps{grid-template-columns:1fr}
+  .step{border-right:1px solid var(--line)}}
+
+/* ---------- CONTACT ---------- */
+#contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:16vh 5vw 6vh;text-align:center;position:relative;overflow:hidden}
+#contact .kick{font-family:var(--mono);font-size:10px;letter-spacing:.45em;color:var(--hot)}
+#contact h2{font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(52px,11vw,170px);line-height:.92;margin-top:4vh;letter-spacing:.005em}
+#contact h2 .hollow{color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+#contact .btns{margin-top:8vh;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+#contact .btn{display:inline-block;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.25em;padding:22px 52px;border-radius:100px;will-change:transform}
+#contact .btn.fill{background:var(--hot);color:#fff}
+#contact .btn.line{border:1px solid rgba(16,16,16,.3);transition:border-color .3s}
+#contact .btn.line:hover{border-color:var(--ink)}
+#contact .mail{margin-top:7vh;font-family:var(--mono);font-size:clamp(12px,1.6vw,17px);
+  letter-spacing:.2em;color:var(--dim);transition:color .3s}
+#contact .mail:hover{color:var(--ink)}
+#contact footer{margin-top:auto;padding-top:14vh;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+  color:var(--dim);border-top:1px solid var(--line);padding-top:26px;margin-top:16vh}
+
+@media (prefers-reduced-motion:reduce){
+  #grain{animation:none}
+  .marquee .track,.cl-row .track{animation:none}
+  [data-reveal]{opacity:1;transform:none}
+  #hero h1 .row>span{transform:none}
+  .tile .visual{clip-path:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<div id="grain"></div>
+<div id="cursor"><span></span></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="brand" aria-hidden="true">
+    <span>S</span><span>M</span><span>V</span><span class="d">.</span>
+  </div>
+  <div class="tag">SINGER MEDIA VISION — PRODUCTION AGENCY</div>
+  <div class="pct">00</div>
+  <div class="bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="wordmark" href="#hero">SMV<i>.</i></a>
+  <div class="links">
+    <a href="#work">WORK</a><a href="#caps">CAPABILITIES</a><a href="#clients">CLIENTS</a><a href="#process">PROCESS</a><a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<!-- 01 HERO -->
+<section id="hero">
+  <canvas id="field"></canvas>
+  <div class="media-tag">[ SHOWREEL — LOOPING VIDEO ]</div>
+  <div class="vignette"></div>
+  <h1 aria-label="We film what nations remember">
+    <span class="row"><span>WE FILM WHAT</span></span>
+    <span class="row"><span class="hollow">NATIONS</span></span>
+    <span class="row"><span><em style="font-style:normal" class="hot">REMEMBER</em></span></span>
+  </h1>
+  <div class="meta">
+    <span>EST. 2016 — DUBAI · SHARJAH</span>
+    <span>GOVERNMENT-GRADE PRODUCTION</span>
+    <span>SAME-DAY DELIVERY</span>
+  </div>
+  <div class="scrolldn">SCROLL</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" data-cursor-skip>
+  <div class="track" style="--speed:30s">
+    <span class="unit">CINEMATIC PRODUCTION <i>◆</i> SAME-DAY EDITS <i>◆</i> GOVERNMENT GRADE <i>◆</i> EST. 2016 <i>◆</i></span>
+    <span class="unit">CINEMATIC PRODUCTION <i>◆</i> SAME-DAY EDITS <i>◆</i> GOVERNMENT GRADE <i>◆</i> EST. 2016 <i>◆</i></span>
+  </div>
+</div>
+
+<!-- 02 WORK -->
+<section class="blk" id="work">
+  <div class="head" data-reveal>
+    <div>
+      <div class="kick">01 — SELECTED WORK</div>
+      <h2>THE<br>ARCHIVE</h2>
+    </div>
+    <div class="idx">AI-CURATED GALLERY / 2016 — 2026</div>
+  </div>
+  <div class="grid">
+
+    <article class="tile" data-cursor="VIEW" data-reveal
+      data-title="EID CELEBRATIONS" data-client="SHUROOQ" data-year="2025"
+      data-loc="AL MAJAZ · KHORFAKKAN" data-deliv="PHOTOGRAPHY / SAME-DAY GALLERY"
+      data-fill="g1" data-cat="GOVERNMENT"
+      data-img="https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=1600&q=75"
+      data-desc="Full photographic coverage across Al Majaz Waterfront and Khorfakkan Beach — crowds, skyline and fireworks — delivered to the client before the night ended."
+      data-meta="PHOTOGRAPHY,SAME-DAY,2 LOCATIONS">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=900&h=1150&q=70" alt="Eid Celebrations — Shurooq">
+        <span class="cat">GOVERNMENT</span><span class="play">▶</span><span class="ph">[ PROJECT VIDEO ]</span>
+        <div class="info"><div><h3>EID CELEBRATIONS</h3><div class="cl">SHUROOQ</div></div><span class="yr">2025</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="VIEW" data-reveal
+      data-title="MIITE 2026" data-client="INVEST IN SHARJAH" data-year="2026"
+      data-loc="ADNEC · ABU DHABI" data-deliv="VIDEO + PHOTO / REELS / HIGHLIGHT FILM"
+      data-fill="g2" data-cat="EXHIBITIONS"
+      data-img="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=75"
+      data-desc="Four days at ADNEC: pavilion documentation, delegate portraits, vertical reels and a highlight film — a full production bible executed to the hour."
+      data-meta="VIDEO + PHOTO,REELS,HIGHLIGHT FILM">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&h=800&q=70" alt="MIITE 2026 — Invest in Sharjah">
+        <span class="cat">EXHIBITIONS</span><span class="play">▶</span><span class="ph">[ PROJECT VIDEO ]</span>
+        <div class="info"><div><h3>MIITE 2026</h3><div class="cl">INVEST IN SHARJAH</div></div><span class="yr">2026</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="VIEW" data-reveal
+      data-title="ITB BERLIN" data-client="SHARJAH DELEGATION" data-year="2024"
+      data-loc="BERLIN · GERMANY" data-deliv="2-CAM CREW / ON-SITE EDIT"
+      data-fill="g3" data-cat="INTERNATIONAL"
+      data-img="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1600&q=75"
+      data-desc="Covering Sharjah's delegation on the world stage — two-camera crew, on-site editing, and content shipped to social before the stands closed."
+      data-meta="2-CAM CREW,ON-SITE EDIT,GERMANY">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=900&h=1200&q=70" alt="ITB Berlin — Sharjah Delegation">
+        <span class="cat">INTERNATIONAL</span><span class="play">▶</span><span class="ph">[ PROJECT VIDEO ]</span>
+        <div class="info"><div><h3>ITB BERLIN</h3><div class="cl">SHARJAH DELEGATION</div></div><span class="yr">2024</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="VIEW" data-reveal
+      data-title="WTM LONDON" data-client="SHARJAH DELEGATION" data-year="2024"
+      data-loc="EXCEL · LONDON" data-deliv="PHOTO + VIDEO / EXECUTIVE PORTRAITS"
+      data-fill="g5" data-cat="INTERNATIONAL"
+      data-img="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=75"
+      data-desc="World Travel Market coverage — delegation documentation, stand activity and executive portraits across the full event."
+      data-meta="PHOTO + VIDEO,LONDON,DELEGATION">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&h=850&q=70" alt="WTM London — Sharjah Delegation">
+        <span class="cat">INTERNATIONAL</span><span class="ph">[ PROJECT IMAGE ]</span>
+        <div class="info"><div><h3>WTM LONDON</h3><div class="cl">SHARJAH DELEGATION</div></div><span class="yr">2024</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="VIEW" data-reveal
+      data-title="WIC · SIF" data-client="SHUROOQ" data-year="2025"
+      data-loc="SHARJAH · UAE" data-deliv="CONFERENCE COVERAGE / VIP PROTOCOL"
+      data-fill="g7" data-cat="GOVERNMENT"
+      data-img="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1600&q=75"
+      data-desc="Multi-day coverage of the Women's Investment Conference and Sharjah Investment Forum — keynotes, panels, VIP arrivals and networking floors."
+      data-meta="CONFERENCE,VIP PROTOCOL,MULTI-DAY">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&h=800&q=70" alt="WIC · SIF — Shurooq">
+        <span class="cat">GOVERNMENT</span><span class="ph">[ PROJECT IMAGE ]</span>
+        <div class="info"><div><h3>WIC · SIF</h3><div class="cl">SHUROOQ</div></div><span class="yr">2025</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="VIEW" data-reveal
+      data-title="DUBAI DESIGN WEEK" data-client="OFFICIAL PARTNERS" data-year="2023"
+      data-loc="D3 · DUBAI" data-deliv="INSTALLATIONS / INTERVIEWS / REELS"
+      data-fill="g4" data-cat="EXHIBITIONS"
+      data-img="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1600&q=75"
+      data-desc="Installations, designer interviews and vertical-first social content across d3 — graded with the signature SMV cinematic LUT."
+      data-meta="INSTALLATIONS,REELS,D3 DUBAI">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&h=1250&q=70" alt="Dubai Design Week">
+        <span class="cat">EXHIBITIONS</span><span class="play">▶</span><span class="ph">[ PROJECT VIDEO ]</span>
+        <div class="info"><div><h3>DUBAI DESIGN WEEK</h3><div class="cl">OFFICIAL PARTNERS</div></div><span class="yr">2023</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="PLAY" data-reveal
+      data-title="ONE TAKE. TEN YEARS." data-client="INVEST IN SHARJAH" data-year="2026"
+      data-loc="AI PIPELINE · NO CAMERAS" data-deliv="AI BRAND FILM / ANNIVERSARY"
+      data-fill="g6" data-cat="AI PRODUCTION"
+      data-img="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=75"
+      data-desc="A 10th-anniversary brand film produced entirely with AI pipelines — one continuous take through a decade of Sharjah's growth, no cameras involved."
+      data-meta="AI PRODUCTION,BRAND FILM,ANNIVERSARY">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&h=750&q=70" alt="One Take. Ten Years. — AI brand film">
+        <span class="cat">AI PRODUCTION</span><span class="play">▶</span><span class="ph">[ PROJECT VIDEO ]</span>
+        <div class="info"><div><h3>ONE TAKE. TEN YEARS.</h3><div class="cl">INVEST IN SHARJAH</div></div><span class="yr">2026</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-cursor="PLAY" data-reveal
+      data-title="SMV LAB" data-client="IN-HOUSE R&D" data-year="2026"
+      data-loc="DUBAI · SHARJAH" data-deliv="CONCEPT FILMS / R&D"
+      data-fill="g8" data-cat="AI PRODUCTION"
+      data-img="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=75"
+      data-desc="An ongoing series of concept films exploring AI-generated cinematography — mask transitions, logo reveals and world-building prompts built for Sora, Kling and Runway."
+      data-meta="R&D,CONCEPT FILMS,SMV LAB">
+      <div class="visual">
+        <img loading="lazy" onerror="this.remove()" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&h=1100&q=70" alt="SMV Lab — AI concept films">
+        <span class="cat">AI PRODUCTION</span><span class="play">▶</span><span class="ph">[ PROJECT VIDEO ]</span>
+        <div class="info"><div><h3>SMV LAB</h3><div class="cl">IN-HOUSE R&D</div></div><span class="yr">2026</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 03 CAPABILITIES -->
+<section class="blk" id="caps">
+  <div class="head" data-reveal>
+    <div>
+      <div class="kick">02 — CAPABILITIES</div>
+      <h2>WHAT<br>WE DO</h2>
+    </div>
+    <div class="idx">6 SERVICES / FULL CREWS</div>
+  </div>
+  <div class="list" data-reveal>
+    <div class="cap-row" data-cursor="→"><span class="no">/01</span><h3>EVENT COVERAGE</h3><p>Full photo + video documentation of exhibitions, forums and ceremonies — managed crews, protocol-aware, zero missed moments.</p><span class="arrow">→</span></div>
+    <div class="cap-row" data-cursor="→"><span class="no">/02</span><h3>REELS &amp; SOCIAL</h3><p>Vertical and horizontal reels, stories and cutdowns — edited on-site and shipped while the event is still trending.</p><span class="arrow">→</span></div>
+    <div class="cap-row" data-cursor="→"><span class="no">/03</span><h3>HIGHLIGHT FILMS</h3><p>Cinematic recap films that turn a 4-day exhibition into 90 seconds your audience actually watches.</p><span class="arrow">→</span></div>
+    <div class="cap-row" data-cursor="→"><span class="no">/04</span><h3>AI PRODUCTION</h3><p>Concept-to-screen brand films built with AI pipelines — cinema-grade output without a single shooting day.</p><span class="arrow">→</span></div>
+    <div class="cap-row" data-cursor="→"><span class="no">/05</span><h3>POST &amp; COLOR</h3><p>Editing, motion graphics and custom LUT color grading — the signature SMV cinematic finish.</p><span class="arrow">→</span></div>
+    <div class="cap-row" data-cursor="→"><span class="no">/06</span><h3>DRONE COVERAGE</h3><p>Licensed aerial photography and film for venues, waterfronts and large-scale events — permits handled.</p><span class="arrow">→</span></div>
+  </div>
+</section>
+
+<!-- 04 CLIENTS -->
+<section id="clients">
+  <div class="head" data-reveal>
+    <div>
+      <div class="kick">03 — TRUSTED BY</div>
+      <h2>CLIENTS</h2>
+    </div>
+    <div class="idx">GOVERNMENT &amp; GLOBAL</div>
+  </div>
+  <div class="cl-row"><div class="track" style="--speed:44s">
+    <span class="unit"><span>SHUROOQ</span><span>INVEST IN SHARJAH</span><span>ITB BERLIN</span><span>WTM LONDON</span><span>DUBAI DESIGN WEEK</span><span>ACRES</span></span>
+    <span class="unit"><span>SHUROOQ</span><span>INVEST IN SHARJAH</span><span>ITB BERLIN</span><span>WTM LONDON</span><span>DUBAI DESIGN WEEK</span><span>ACRES</span></span>
+  </div></div>
+  <div class="cl-row rev"><div class="track" style="--speed:52s">
+    <span class="unit"><span>WIC · SIF</span><span>ADNEC</span><span>KHORFAKKAN</span><span>AL MAJAZ</span><span>SHARJAH DELEGATION</span><span>MIITE</span></span>
+    <span class="unit"><span>WIC · SIF</span><span>ADNEC</span><span>KHORFAKKAN</span><span>AL MAJAZ</span><span>SHARJAH DELEGATION</span><span>MIITE</span></span>
+  </div></div>
+</section>
+
+<!-- 05 NUMBERS -->
+<section class="blk" id="numbers">
+  <div class="head" data-reveal>
+    <div>
+      <div class="kick">04 — TRACK RECORD</div>
+      <h2>IN NUMBERS</h2>
+    </div>
+    <div class="idx">&amp; COUNTING</div>
+  </div>
+  <div class="row" data-reveal>
+    <div class="ncell"><div class="v"><span data-count="10">0</span><i>+</i></div><div class="l">YEARS IN PRODUCTION</div></div>
+    <div class="ncell"><div class="v"><span data-count="70">0</span><i>+</i></div><div class="l">MAJOR EVENTS COVERED</div></div>
+    <div class="ncell"><div class="v"><span data-count="3200">0</span><i>+</i></div><div class="l">DELIVERABLES SHIPPED</div></div>
+    <div class="ncell"><div class="v"><i>≤</i><span data-count="24">0</span>H</div><div class="l">SAME-DAY TURNAROUND</div></div>
+  </div>
+</section>
+
+<!-- 06 PROCESS -->
+<section class="blk" id="process">
+  <div class="head" data-reveal>
+    <div>
+      <div class="kick">05 — HOW WE WORK</div>
+      <h2>THE<br>PROCESS</h2>
+    </div>
+    <div class="idx">BRIEF → DELIVERY</div>
+  </div>
+  <div class="steps" data-reveal>
+    <div class="step"><div class="no">STEP 01</div><h3>BRIEF</h3><p>Scope, venues, protocol requirements and deliverables — locked in a production plan before anyone lifts a camera.</p><div class="t">DAY −7</div></div>
+    <div class="step"><div class="no">STEP 02</div><h3>PRODUCTION</h3><p>Full crews on the ground — photographers, videographers, DIT and runners — covering every hall, stage and handshake.</p><div class="t">EVENT DAY</div></div>
+    <div class="step"><div class="no">STEP 03</div><h3>SAME-DAY EDIT</h3><p>On-site editors cut reels and select photos while the event runs. Content ships before the doors close.</p><div class="t">HOUR 0—8</div></div>
+    <div class="step"><div class="no">STEP 04</div><h3>DELIVERY</h3><p>Graded galleries, highlight films and full archives handed over through a branded client portal.</p><div class="t">HOUR 24—72</div></div>
+  </div>
+</section>
+
+<!-- 07 CONTACT -->
+<section id="contact">
+  <div class="kick" data-reveal>06 — NEXT PRODUCTION</div>
+  <h2 data-reveal>LET'S MAKE<br><span class="hollow">SOMETHING</span><br>CINEMATIC</h2>
+  <div class="btns" data-reveal>
+    <a class="btn fill" data-magnet data-cursor="→" href="mailto:mustafasinger@smv.ae">START A BRIEF</a>
+    <a class="btn line" data-magnet data-cursor="→" href="https://wa.me/" target="_blank" rel="noopener">WHATSAPP →</a>
+  </div>
+  <a class="mail" data-reveal href="mailto:mustafasinger@smv.ae">MUSTAFASINGER@SMV.AE</a>
+  <footer>
+    <span>© 2026 SINGER MEDIA VISION</span>
+    <span>DUBAI — SHARJAH · UAE</span>
+    <span>INSTAGRAM / LINKEDIN / VIMEO</span>
+  </footer>
+</section>
+
+<!-- CASE OVERLAY -->
+<div id="case" aria-hidden="true">
+  <button class="close" data-cursor="✕">CLOSE</button>
+  <div class="c-hero"><div class="fill g1" id="cFill"></div><img id="cImg" alt="" onerror="this.style.display='none'"><span class="ph">[ CASE STUDY — FULL-BLEED HERO VIDEO ]</span></div>
+  <div class="c-body">
+    <div>
+      <div class="c-kick" id="cClient">CLIENT</div>
+      <h3 id="cTitle">PROJECT</h3>
+      <p class="c-desc" id="cDesc"></p>
+      <div class="c-chips" id="cChips"></div>
+    </div>
+    <aside>
+      <b>CLIENT</b><span id="sClient">—</span>
+      <b>YEAR</b><span id="sYear">—</span>
+      <b>LOCATION</b><span id="sLoc">—</span>
+      <b>DELIVERABLES</b><span id="sDeliv">—</span>
+      <b>PRODUCTION</b><span>SINGER MEDIA VISION</span>
+    </aside>
+  </div>
+  <div class="c-strip">
+    <div class="shot" id="cShot1"><span class="ph">[ PROJECT IMAGE — 01 ]</span></div>
+    <div class="shot" id="cShot2"><span class="ph">[ PROJECT VIDEO — VERTICAL REEL ]</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const mobile = matchMedia('(max-width:768px)').matches;
+  const hasGSAP = typeof gsap !== 'undefined';
+  if (hasGSAP && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- SMOOTH SCROLL (Lenis) ---------- */
+  let lenis = null;
+  if (typeof Lenis !== 'undefined' && !reduced && !touch) {
+    lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    if (hasGSAP) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+  // anchor links via lenis
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const el = document.querySelector(a.getAttribute('href'));
+      if(!el) return;
+      e.preventDefault();
+      lenis ? lenis.scrollTo(el) : el.scrollIntoView({behavior: reduced?'auto':'smooth'});
+    });
+  });
+
+  /* ---------- LOADER ---------- */
+  const loader = document.getElementById('loader');
+  const pct = loader.querySelector('.pct');
+  const bar = loader.querySelector('.bar');
+  const letters = loader.querySelectorAll('.brand span');
+  document.body.style.overflow = 'hidden';
+  if (lenis) lenis.stop();
+
+  function unlock(){
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+    heroIn();
+  }
+
+  if (hasGSAP && !reduced) {
+    const tl = gsap.timeline({ onComplete(){ loader.style.display='none'; } });
+    const n = { v: 0 };
+    tl.to(letters, { y: 0, duration: 1, ease: 'power4.out', stagger: 0.07 }, 0)
+      .to(n, { v: 100, duration: 1.6, ease: 'power2.inOut',
+        onUpdate(){ pct.textContent = String(Math.round(n.v)).padStart(2,'0'); } }, 0)
+      .to(bar, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, 0)
+      .add(unlock, 1.9)
+      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power4.inOut' }, 1.9);
+  } else {
+    loader.style.display = 'none';
+    unlock();
+  }
+
+  /* ---------- HERO INTRO ---------- */
+  const heroSpans = document.querySelectorAll('#hero h1 .row > span');
+  function heroIn(){
+    if (hasGSAP && !reduced) {
+      gsap.to(heroSpans, { y: 0, duration: 1.1, ease: 'power4.out', stagger: 0.1 });
+      gsap.from('#hero .meta, #hero .scrolldn', { opacity: 0, y: 20, duration: 1, delay: .5, ease: 'power3.out' });
+    } else {
+      heroSpans.forEach(s => s.style.transform = 'none');
+    }
+  }
+
+  /* ---------- PARTICLE FIELD (hero) ---------- */
+  const cv = document.getElementById('field');
+  const ctx = cv.getContext('2d');
+  let W, H, pts = [];
+  const COUNT = reduced ? 0 : (mobile ? 45 : 130);
+  function sizeField(){
+    W = cv.width = cv.offsetWidth * (mobile ? 1 : devicePixelRatio > 1 ? 1.5 : 1);
+    H = cv.height = cv.offsetHeight * (mobile ? 1 : devicePixelRatio > 1 ? 1.5 : 1);
+  }
+  sizeField(); addEventListener('resize', sizeField);
+  let mx = .5, my = .5;
+  if (!touch) addEventListener('mousemove', e => { mx = e.clientX/innerWidth; my = e.clientY/innerHeight; });
+  for (let i = 0; i < COUNT; i++) pts.push({
+    x: Math.random(), y: Math.random(), z: Math.random()*.9+.1,
+    s: Math.random()*.0006+.0002, hot: Math.random() < .08
+  });
+  function field(){
+    ctx.clearRect(0,0,W,H);
+    for (const p of pts) {
+      p.y -= p.s * p.z; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      const px = (p.x + (mx-.5)*.04*p.z) * W;
+      const py = (p.y + (my-.5)*.04*p.z) * H;
+      const r = p.z * (p.hot ? 2.4 : 1.5);
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 7);
+      ctx.fillStyle = p.hot ? 'rgba(255,74,31,'+(p.z*.8)+')' : 'rgba(16,16,16,'+(p.z*.3)+')';
+      ctx.fill();
+    }
+    requestAnimationFrame(field);
+  }
+  if (COUNT) requestAnimationFrame(field);
+
+  /* ---------- SCROLL REVEALS ---------- */
+  if (hasGSAP && !reduced) {
+    document.querySelectorAll('[data-reveal]').forEach(el=>{
+      gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 86%' },
+        onStart(){ el.classList.add('shown'); } });
+    });
+    // clip-path mask wipe on work visuals + parallax inner
+    document.querySelectorAll('.tile .visual').forEach(v=>{
+      gsap.to(v, { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'power4.inOut',
+        scrollTrigger: { trigger: v, start: 'top 82%' } });
+    });
+    // hero headline parallax out
+    gsap.to('#hero h1', { yPercent: -18, opacity: .25, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    // scroll-scrubbed marquee skew
+    let proxy = { skew: 0 };
+    const clampF = gsap.utils.clamp(-8, 8);
+    ScrollTrigger.create({
+      onUpdate(self){
+        const skew = clampF(self.getVelocity() / -280);
+        if (Math.abs(skew) > Math.abs(proxy.skew)) {
+          proxy.skew = skew;
+          gsap.to(proxy, { skew: 0, duration: .7, ease: 'power3',
+            onUpdate: () => gsap.set('.marquee .track, .cl-row .track', { skewX: proxy.skew }) });
+        }
+      }
+    });
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('shown'));
+    document.querySelectorAll('.tile .visual').forEach(v=>v.style.clipPath='none');
+  }
+
+  /* ---------- COUNTERS ---------- */
+  const cIO = new IntersectionObserver(ens=>{
+    ens.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const el = en.target, target = +el.dataset.count;
+      cIO.unobserve(el);
+      if (reduced || !hasGSAP) { el.textContent = target.toLocaleString(); return; }
+      const o = { v: 0 };
+      gsap.to(o, { v: target, duration: 1.6, ease: 'power3.out',
+        onUpdate(){ el.textContent = Math.round(o.v).toLocaleString(); } });
+    });
+  }, { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(c=>cIO.observe(c));
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  const cursor = document.getElementById('cursor');
+  const cLabel = cursor.querySelector('span');
+  if (!touch) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; cursor.style.opacity = 1; });
+    (function cur(){
+      cx += (tx - cx) * .18; cy += (ty - cy) * .18;
+      cursor.style.transform = 'translate(' + (cx - cursor.offsetWidth/2) + 'px,' + (cy - cursor.offsetHeight/2) + 'px)';
+      requestAnimationFrame(cur);
+    })();
+    document.querySelectorAll('[data-cursor]').forEach(el=>{
+      el.addEventListener('mouseenter', ()=>{ cursor.classList.add('grow'); cLabel.textContent = el.dataset.cursor; });
+      el.addEventListener('mouseleave', ()=>{ cursor.classList.remove('grow'); });
+    });
+    document.querySelectorAll('a:not([data-cursor]), button:not([data-cursor])').forEach(el=>{
+      el.addEventListener('mouseenter', ()=>{ cursor.classList.add('grow'); cLabel.textContent = '•'; });
+      el.addEventListener('mouseleave', ()=>{ cursor.classList.remove('grow'); });
+    });
+  }
+
+  /* ---------- MAGNETIC ELEMENTS ---------- */
+  if (!touch && !reduced) {
+    document.querySelectorAll('[data-magnet]').forEach(el=>{
+      el.addEventListener('mousemove', e=>{
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+        el.style.transform = 'translate(' + dx*.28 + 'px,' + dy*.4 + 'px)';
+      });
+      el.addEventListener('mouseleave', ()=>{
+        if (hasGSAP) gsap.to(el, { x:0, y:0, duration:.6, ease:'elastic.out(1,.4)', clearProps:'transform' });
+        else el.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- CASE STUDY OVERLAY (page transition) ---------- */
+  const caseEl = document.getElementById('case');
+  const cFill = document.getElementById('cFill');
+  let caseOpen = false;
+  function openCase(t){
+    cFill.className = 'fill ' + t.dataset.fill;
+    const cImg = document.getElementById('cImg');
+    cImg.style.display = ''; cImg.src = t.dataset.img || '';
+    document.getElementById('cShot1').style.backgroundImage = "url('" + (t.dataset.img || '') + "')";
+    document.getElementById('cShot2').style.backgroundImage = "url('" + (t.dataset.img || '') + "')";
+    document.getElementById('cClient').textContent = t.dataset.cat + ' — ' + t.dataset.client;
+    document.getElementById('cTitle').textContent = t.dataset.title;
+    document.getElementById('cDesc').textContent = t.dataset.desc;
+    document.getElementById('cChips').innerHTML = t.dataset.meta.split(',').map(m=>'<span>'+m+'</span>').join('');
+    document.getElementById('sClient').textContent = t.dataset.client;
+    document.getElementById('sYear').textContent = t.dataset.year;
+    document.getElementById('sLoc').textContent = t.dataset.loc;
+    document.getElementById('sDeliv').textContent = t.dataset.deliv;
+    caseEl.scrollTop = 0;
+    caseEl.setAttribute('aria-hidden','false');
+    caseOpen = true;
+    if (lenis) lenis.stop();
+    document.body.style.overflow = 'hidden';
+    if (hasGSAP && !reduced) gsap.to(caseEl, { y: 0, duration: .9, ease: 'power4.inOut' });
+    else caseEl.style.transform = 'translateY(0)';
+  }
+  function closeCase(){
+    if (!caseOpen) return;
+    caseOpen = false;
+    caseEl.setAttribute('aria-hidden','true');
+    const done = ()=>{ document.body.style.overflow=''; if (lenis) lenis.start(); };
+    if (hasGSAP && !reduced) gsap.to(caseEl, { y: '102%', duration: .8, ease: 'power4.inOut', onComplete: done });
+    else { caseEl.style.transform = 'translateY(102%)'; done(); }
+  }
+  document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click', ()=>openCase(t)));
+  caseEl.querySelector('.close').addEventListener('click', closeCase);
+  addEventListener('keydown', e=>{ if (e.key === 'Escape') closeCase(); });
+})();
+</script>
+</body>
+</html>
